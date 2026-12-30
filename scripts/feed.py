@@ -1,4 +1,4 @@
-"""TRMNL Serverless: fetch RSS here, never through the 100 KB polling path."""
+"""Build the compact JSON feed polled by TRMNL."""
 
 import html
 from html.parser import HTMLParser
@@ -119,9 +119,7 @@ def parse_feed(raw):
     return result
 
 
-def run(input):
-    # Do not copy input/trmnl/previous_merge_variables into the result: that can
-    # recursively retain old payloads. TRMNL supplies its own global namespace.
+def fetch_feed():
     started = time.monotonic()
     headers = {
         "User-Agent": "Techzei-TRMNL/1.1 (+https://github.com/Techzei/techzei-trmnl-dashboard)",
@@ -137,3 +135,12 @@ def run(input):
                 raise ValueError("Techzei RSS exceeded the download/time budget")
             chunks.append(chunk)
     return parse_feed(b"".join(chunks))
+
+
+if __name__ == "__main__":
+    from pathlib import Path
+    target = Path(__file__).resolve().parents[1] / "data/latest.json"
+    result = fetch_feed()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(result['items'])} articles to {target}")

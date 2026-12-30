@@ -2,9 +2,8 @@
 name: Techzei Latest Articles
 strategy: polling
 refresh_interval: 60
-polling_url: ''
+polling_url: 'https://raw.githubusercontent.com/Techzei/techzei-trmnl-dashboard/master/data/latest.json'
 polling_headers: ''
 polling_verb: GET
 no_screen_padding: 'no'
 dark_mode: 'no'
-serverless_language: python

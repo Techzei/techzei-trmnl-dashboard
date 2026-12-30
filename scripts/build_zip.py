@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("settings.yml", "transform.py", "full.liquid", "half_horizontal.liquid",
+FILES = ("settings.yml", "full.liquid", "half_horizontal.liquid",
          "half_vertical.liquid", "quadrant.liquid")
 
 

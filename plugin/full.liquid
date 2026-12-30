@@ -1,37 +1,25 @@
 {% assign lead = items | first %}
-<style>
-  .tz-full { width: 100%; height: 100%; min-height: 0; }
-  .tz-columns { min-height: 0; }
-  .tz-feature { min-width: 0; min-height: 0; border-right: 1px solid currentColor; padding-right: 12px; }
-  .tz-sidebar { min-width: 0; min-height: 0; padding-left: 12px; }
-  .tz-row { border-top: 1px solid currentColor; padding: 6px 0; min-width: 0; }
-  .tz-feature-footer { border-top: 1px solid currentColor; padding-top: 6px; }
-  .tz-qr img, .tz-qr svg, .tz-qr .qr-code { width: 88px !important; height: 88px !important; }
-  @media (orientation: portrait) {
-    .tz-feature { border-right: 0; padding-right: 0; }
-    .tz-sidebar { border-top: 1px solid currentColor; padding: 4px 0 0; }
-  }
-</style>
 <div class="layout">
-  <div class="tz-full flex flex--col gap--small">
+  <div class="w--full h--full flex flex--col gap--small">
     {% if lead %}
-    <div class="tz-columns flex flex--row lg:portrait:flex--col gap--small w--full h--full">
-      <section class="tz-feature flex flex--col flex--left flex--between h--full lg:portrait:h--auto gap--small w--full lg:w--3/5 lg:portrait:w--full">
+    <div class="flex flex--row lg:portrait:flex--col gap--small w--full h--full">
+      <section class="flex flex--col flex--left flex--between h--full lg:portrait:h--auto gap--small w--full lg:w--3/5 lg:portrait:w--full">
         <span class="label label--small label--outline">Newest story</span>
         <div class="title title--large lg:title--xlarge text--bold" data-clamp="4">{{ lead.title | escape }}</div>
         <div class="description description--base description--large lg:description--xlarge" data-clamp="3" data-clamp-lg="10">{{ lead.paragraphs | join: ' ' | escape }}</div>
-        <div class="tz-feature-footer w--full flex flex--row flex--between flex--center-y">
+        <div class="border--h-60 pt--1 w--full flex flex--row flex--between flex--center-y">
           <div class="flex flex--col gap--small">
             <span class="label label--small">{{ lead.pubDate | date: '%d %b %Y' }}</span>
             <span class="label label--small">Scan to read</span>
           </div>
-          {% if lead.link %}<div class="tz-qr">{{ lead.link | qr_code }}</div>{% endif %}
+          {% if lead.link %}<div class="w--[88px] h--[88px] ">{{ lead.link | qr_code }}</div>{% endif %}
         </div>
       </section>
-      <aside class="tz-sidebar flex flex--col flex--left flex--between h--full lg:portrait:h--auto lg:portrait:grow w--full lg:w--2/5 lg:portrait:w--full">
+      <div class="divider--v lg:portrait:hidden"></div>
+      <aside class="flex flex--col flex--left flex--between h--full lg:portrait:h--auto lg:portrait:grow w--full lg:w--2/5 lg:portrait:w--full">
         <span class="label label--base">Latest stories</span>
         {% for article in items offset:1 limit:4 %}
-        <div class="tz-row flex flex--col flex--left w--full gap--small">
+        <div class="border--h-60 py--1 flex flex--col flex--left w--full gap--small">
           <div class="title title--base lg:title--large text--bold" data-clamp="3">{{ article.title | escape }}</div>
           <span class="label label--small">{{ article.pubDate | date: '%d %b' }}</span>
         </div>

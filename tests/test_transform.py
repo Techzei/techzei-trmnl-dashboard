@@ -8,7 +8,7 @@ from zipfile import ZipFile
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("transform", ROOT / "plugin/transform.py")
+spec = importlib.util.spec_from_file_location("transform", ROOT / "scripts/feed.py")
 transform = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(transform)
 
@@ -66,11 +66,11 @@ class TransformTests(unittest.TestCase):
                 transform.parse_feed(raw)
 
     @patch.object(transform.requests, "get")
-    def test_run_fetches_in_serverless_and_never_returns_input(self, get):
+    def test_fetch_returns_compact_items(self, get):
         response = MagicMock()
         response.iter_content.return_value = [feed()]
         get.return_value.__enter__.return_value = response
-        result = transform.run({"huge": "x" * 400_000, "trmnl": {"previous_merge_variables": {"old": "data"}}})
+        result = transform.fetch_feed()
         self.assertEqual(set(result), {"items"})
         self.assertEqual(get.call_args.args, (transform.FEED_URL,))
         self.assertEqual(get.call_args.kwargs["timeout"], (1, 2))
@@ -80,19 +80,19 @@ class TransformTests(unittest.TestCase):
     @patch.object(transform.requests, "get", side_effect=requests.Timeout("timeout"))
     def test_network_error_propagates(self, get):
         with self.assertRaises(requests.Timeout):
-            transform.run({})
+            transform.fetch_feed()
 
-    def test_zip_contains_serverless_settings_and_exact_layout_sources(self):
+    def test_zip_contains_polling_settings_and_exact_layout_sources(self):
         with ZipFile(ROOT / "techzei-trmnl-dashboard.zip") as archive:
-            expected = {"settings.yml", "transform.py", "full.liquid", "half_horizontal.liquid", "half_vertical.liquid", "quadrant.liquid"}
+            expected = {"settings.yml", "full.liquid", "half_horizontal.liquid", "half_vertical.liquid", "quadrant.liquid"}
             self.assertEqual(set(archive.namelist()), expected)
             self.assertIsNone(archive.testzip())
             for name in expected:
                 self.assertEqual(archive.read(name), (ROOT / "plugin" / name).read_bytes())
             settings = archive.read("settings.yml").decode()
-            self.assertIn("polling_url: ''", settings)
+            self.assertIn("data/latest.json", settings)
             self.assertIn("refresh_interval: 60", settings)
-            self.assertIn("serverless_language: python", settings)
+            self.assertNotIn("serverless_language", settings)
 
 
 if __name__ == "__main__":
