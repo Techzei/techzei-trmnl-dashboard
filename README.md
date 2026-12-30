@@ -4,6 +4,12 @@ A TRMNL private plugin showing the newest Techzei story and four recent headline
 
 ![Dashboard design preview](preview.png)
 
+## v0.2.1: complete headline lines
+
+The first Serverless build could squeeze headline boxes shorter than their text line height. This patch prevents those boxes and publication dates from shrinking, gives sidebar rows enough space for three complete headline lines, and uses complete-line ellipses for long article excerpts. It retains both excerpt fields, the 96-pixel QR, original links, four layouts and hourly Serverless refresh. The lead title is 23px and sidebar titles are 15px to fit the 800 × 480 screen reliably.
+
+Each excerpt displays up to three complete lines with an ellipsis when needed. The JSON still contains the original 280/185-character excerpts; this is a presentation change, not a feed/content reduction.
+
 ## Fix for “Large payload received … should be less than 100kb”
 
 The old ZIP polled the complete RSS feed. That response can exceed TRMNL's 100 KB polling limit **before Liquid runs**. Limiting a Liquid loop cannot solve that failure.
@@ -43,7 +49,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-`npm test` builds a deterministic flat ZIP, tests oversized RSS reduction, content/URL preservation, HTML cleanup, Unicode size bounds, malformed/empty feeds, network failures and archive/source parity, then renders all four layouts through LiquidJS. Local HTML outputs go to ignored `test-output/`. The local QR renderer checks the exact URL passed to the filter; hosted TRMNL rendering remains a separate acceptance check.
+`npm test` builds a deterministic flat ZIP, tests oversized RSS reduction, content/URL preservation, HTML cleanup, Unicode size bounds, malformed/empty feeds, network failures and archive/source parity, then renders all four layouts through LiquidJS with normal and long-headline fixtures. Local HTML outputs go to ignored `test-output/`. The local QR renderer checks the exact URL passed to the filter; hosted TRMNL rendering remains a separate acceptance check.
 
 Build only: `python3 scripts/build_zip.py` (Python standard library, no npm required).
 
@@ -51,7 +57,9 @@ Build only: `python3 scripts/build_zip.py` (Python standard library, no npm requ
 
 - Live RSS sample: **317,930 bytes → 1,355 bytes** of JSON, five articles and two lead paragraphs retained.
 - Live `run({})` with explicit RSS headers: **1.946 seconds** locally, within the documented five-second VM budget. Network/runtime conditions in TRMNL may differ.
-- Hosted ZIP import, Force Refresh, degradation status and device preview: **pending authenticated TRMNL access**. Do not treat local tests or the static image above as proof of a successful hosted refresh.
+- The user's v0.2.0 screenshot confirms that the Serverless build imports, refreshes and renders on TRMNL; it exposed the headline clipping addressed in v0.2.1.
+- v0.2.1 was visually checked locally at **800 × 480**, using the same current headlines and a stress fixture with a three-line lead and four three-line sidebar titles. Browser geometry checks found no partial headline lines, headline/date overlap, or excerpt/footer overlap. QR remained **96 × 96**.
+- Hosted v0.2.1 rendering and degradation logs still need confirmation after importing the new ZIP. The static preview above is not a hosted acceptance-test screenshot.
 
 ## Files
 
@@ -62,4 +70,4 @@ Build only: `python3 scripts/build_zip.py` (Python standard library, no npm requ
 - `preview.png`: original static design preview (29 September 2026), not a hosted acceptance-test screenshot.
 - `assets/techzei-logo.png`: original logo preview asset.
 
-This is a private-plugin development build, not a published TRMNL Recipe or formal release.
+GitHub prereleases are available for private-plugin testing. This is not a published TRMNL Recipe.

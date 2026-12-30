@@ -8,24 +8,25 @@
   .tz-header-side { text-align: right; padding-top: 3px; }
   .tz-feed-date { font-size: 11px; line-height: 1.2; margin-top: 0; }
   .tz-columns { display: flex; flex: 1 1 auto; min-height: 0; }
-  .tz-feature { box-sizing: border-box; width: 57%; padding: 16px 20px 8px 0; display: flex; flex-direction: column; min-width: 0; border-right: 2px solid #111; overflow: hidden; }
-  .tz-feature-tag { display: inline-block; align-self: flex-start; background: #111; color: #fff; padding: 5px 8px 4px; font-size: 11px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
-  .tz-feature-title { margin: 12px 0 11px; font-size: 25px; line-height: 1.07; letter-spacing: -.6px; font-weight: 800; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  .tz-feature-copy { flex: 1 1 auto; min-height: 0; overflow: hidden; border-top: 1px solid #111; padding-top: 10px; }
-  .tz-feature-copy-label { margin-bottom: 7px; font-size: 10px; line-height: 1; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-  .tz-feature-copy p { margin: 0 0 8px; font-size: 14px; line-height: 1.25; }
-  .tz-feature-bottom { flex: 0 0 100px; border-top: 1px solid #111; padding-top: 5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .35px; }
+  .tz-feature { box-sizing: border-box; width: 57%; padding: 12px 20px 8px 0; display: flex; flex-direction: column; min-width: 0; border-right: 2px solid #111; overflow: hidden; }
+  .tz-feature-tag { flex: 0 0 auto; display: inline-block; align-self: flex-start; background: #111; color: #fff; padding: 4px 8px; font-size: 10px; line-height: 10px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
+  .tz-feature-title { flex: 0 0 auto; margin: 8px 0; font-size: 23px; line-height: 24px; letter-spacing: -.6px; font-weight: 800; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+  .tz-feature-copy { box-sizing: border-box; flex: 1 1 0; min-height: 0; overflow: hidden; border-top: 1px solid #111; padding-top: 8px; }
+  .tz-feature-copy-label { margin-bottom: 6px; font-size: 10px; line-height: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  .tz-feature-copy p { margin: 0 0 6px; font-size: 14px; line-height: 17px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+  .tz-feature-copy p:last-child { margin-bottom: 0; }
+  .tz-feature-bottom { box-sizing: border-box; flex: 0 0 102px; border-top: 1px solid #111; padding-top: 5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .35px; }
   .tz-feature-bottom-label { display: flex; flex-direction: column; gap: 7px; }
   .tz-feature-bottom-label strong { font-size: 11px; line-height: 1.15; }
   .tz-qr { width: 96px; height: 96px; flex: 0 0 96px; overflow: hidden; }
   .tz-qr .qr-code, .tz-qr svg, .tz-qr img { display: block; width: 96px !important; height: 96px !important; }
   .tz-list { box-sizing: border-box; width: 43%; padding: 18px 0 0 21px; min-width: 0; display: flex; flex-direction: column; }
-  .tz-list-heading { font-size: 12px; line-height: 1; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; padding-bottom: 12px; }
-  .tz-list-item { display: flex; gap: 11px; flex: 1 1 0; min-height: 0; border-top: 1px solid #111; padding: 9px 0 7px; }
+  .tz-list-heading { flex: 0 0 auto; font-size: 12px; line-height: 12px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; padding-bottom: 12px; }
+  .tz-list-item { box-sizing: border-box; display: flex; gap: 11px; flex: 1 1 0; min-height: 0; border-top: 1px solid #111; padding: 7px 0 5px; }
   .tz-list-number { width: 23px; flex: 0 0 23px; font-size: 11px; line-height: 1.2; font-weight: 800; }
-  .tz-list-copy { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
-  .tz-list-title { margin: 0; font-size: 16px; line-height: 1.17; font-weight: 750; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  .tz-list-date { font-size: 10px; line-height: 1.1; font-weight: 700; text-transform: uppercase; padding-top: 4px; }
+  .tz-list-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .tz-list-title { flex: 0 0 auto; margin: 0; font-size: 15px; line-height: 17px; font-weight: 750; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+  .tz-list-date { flex: 0 0 auto; font-size: 10px; line-height: 11px; font-weight: 700; text-transform: uppercase; padding-top: 4px; }
   .tz-empty { padding: 28px 0; font-size: 20px; font-weight: 700; }
 </style>
 

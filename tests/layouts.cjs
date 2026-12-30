@@ -7,13 +7,13 @@ const QRCode = require('qrcode');
 const root = path.resolve(__dirname, '..');
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-async function main() {
+async function renderLayouts(payloadPath, suffix = '') {
   const engine = new Liquid({strictFilters: true, strictVariables: true});
   // Hosted rendering still uses TRMNL's qr_code filter. This local equivalent
   // checks the exact URL while exercising the rest of the Liquid markup.
   engine.registerFilter('qr_code', async value => `<span data-qr-url="${escape(value)}">${await QRCode.toString(value, {type: 'svg', margin: 4})}</span>`);
-  const data = process.env.TECHZEI_TEST_PAYLOAD
-    ? JSON.parse(await fs.readFile(process.env.TECHZEI_TEST_PAYLOAD, 'utf8'))
+  const data = payloadPath
+    ? JSON.parse(await fs.readFile(payloadPath, 'utf8'))
     : {items: Array.from({length: 5}, (_, i) => ({
         title: `Phone & laptop <test> ${i + 1}`,
         link: `https://techzei.com/article-${i + 1}/?a=1&b=2`,
@@ -39,8 +39,12 @@ async function main() {
       <link rel="stylesheet" href="https://trmnl.com/css/latest/plugins.css">
       <style>html,body{margin:0;background:white}.screen{width:${width}px!important;height:${height}px!important}</style>
       </head><body class="environment trmnl"><div class="screen"><div class="view view--${layout}">${html}</div></div></body></html>`;
-    await fs.writeFile(path.join(output, `${layout}.html`), page);
-    console.log(`PASS ${layout}: ${count} titles${layout === 'full' ? ', article text, date and QR URL' : ''}`);
+    await fs.writeFile(path.join(output, `${layout}${suffix}.html`), page);
+    console.log(`PASS ${layout}${suffix}: ${count} titles${layout === 'full' ? ', article text, date and QR URL' : ''}`);
   }
+}
+async function main() {
+  await renderLayouts(process.env.TECHZEI_TEST_PAYLOAD);
+  await renderLayouts(path.join(__dirname, 'fixtures', 'long-headlines.json'), '-long-headlines');
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});
