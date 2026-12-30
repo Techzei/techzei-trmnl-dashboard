@@ -19,7 +19,7 @@
       <section class="tz-feature flex flex--col flex--left flex--between h--full lg:portrait:h--auto gap--small w--full lg:w--3/5 lg:portrait:w--full">
         <span class="label label--small label--outline">Newest story</span>
         <div class="title title--large lg:title--xlarge text--bold" data-clamp="4">{{ lead.title | escape }}</div>
-        <div class="description description--base description--large lg:description--xlarge" data-clamp="3" data-clamp-lg="7">{{ lead.paragraphs | join: ' ' | escape }}</div>
+        <div class="description description--base description--large lg:description--xlarge" data-clamp="3" data-clamp-lg="10">{{ lead.paragraphs | join: ' ' | escape }}</div>
         <div class="tz-feature-footer w--full flex flex--row flex--between flex--center-y">
           <div class="flex flex--col gap--small">
             <span class="label label--small">{{ lead.pubDate | date: '%d %b %Y' }}</span>
