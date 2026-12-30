@@ -1,77 +1,46 @@
-{% assign tz_articles = items %}
-{% assign tz_lead = tz_articles | first %}
-
+{% assign lead = items | first %}
 <style>
-  .tz-board { box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; color: #111; font-family: Arial, Helvetica, sans-serif; }
-  .tz-header { height: 49px; flex: 0 0 49px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #111; }
-  .tz-logo { display: block; width: 204px; height: 49px; object-fit: contain; filter: grayscale(1) brightness(.48) contrast(1.2); }
-  .tz-header-side { text-align: right; padding-top: 3px; }
-  .tz-feed-date { font-size: 11px; line-height: 1.2; margin-top: 0; }
-  .tz-columns { display: flex; flex: 1 1 auto; min-height: 0; }
-  .tz-feature { box-sizing: border-box; width: 57%; padding: 12px 20px 8px 0; display: flex; flex-direction: column; min-width: 0; border-right: 2px solid #111; overflow: hidden; }
-  .tz-feature-tag { flex: 0 0 auto; display: inline-block; align-self: flex-start; background: #111; color: #fff; padding: 4px 8px; font-size: 10px; line-height: 10px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
-  .tz-feature-title { flex: 0 0 auto; margin: 8px 0; font-size: 23px; line-height: 24px; letter-spacing: -.6px; font-weight: 800; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
-  .tz-feature-copy { box-sizing: border-box; flex: 1 1 0; min-height: 0; overflow: hidden; border-top: 1px solid #111; padding-top: 8px; }
-  .tz-feature-copy-label { margin-bottom: 6px; font-size: 10px; line-height: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-  .tz-feature-copy p { margin: 0 0 6px; font-size: 14px; line-height: 17px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
-  .tz-feature-copy p:last-child { margin-bottom: 0; }
-  .tz-feature-bottom { box-sizing: border-box; flex: 0 0 102px; border-top: 1px solid #111; padding-top: 5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .35px; }
-  .tz-feature-bottom-label { display: flex; flex-direction: column; gap: 7px; }
-  .tz-feature-bottom-label strong { font-size: 11px; line-height: 1.15; }
-  .tz-qr { width: 96px; height: 96px; flex: 0 0 96px; overflow: hidden; }
-  .tz-qr .qr-code, .tz-qr svg, .tz-qr img { display: block; width: 96px !important; height: 96px !important; }
-  .tz-list { box-sizing: border-box; width: 43%; padding: 18px 0 0 21px; min-width: 0; display: flex; flex-direction: column; }
-  .tz-list-heading { flex: 0 0 auto; font-size: 12px; line-height: 12px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; padding-bottom: 12px; }
-  .tz-list-item { box-sizing: border-box; display: flex; gap: 11px; flex: 1 1 0; min-height: 0; border-top: 1px solid #111; padding: 7px 0 5px; }
-  .tz-list-number { width: 23px; flex: 0 0 23px; font-size: 11px; line-height: 1.2; font-weight: 800; }
-  .tz-list-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
-  .tz-list-title { flex: 0 0 auto; margin: 0; font-size: 15px; line-height: 17px; font-weight: 750; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
-  .tz-list-date { flex: 0 0 auto; font-size: 10px; line-height: 11px; font-weight: 700; text-transform: uppercase; padding-top: 4px; }
-  .tz-empty { padding: 28px 0; font-size: 20px; font-weight: 700; }
+  .tz-full { width: 100%; height: 100%; min-height: 0; }
+  .tz-columns { min-height: 0; }
+  .tz-feature { min-width: 0; min-height: 0; border-right: 1px solid currentColor; padding-right: 12px; }
+  .tz-sidebar { min-width: 0; min-height: 0; padding-left: 12px; }
+  .tz-row { border-top: 1px solid currentColor; padding: 6px 0; min-width: 0; }
+  .tz-feature-footer { border-top: 1px solid currentColor; padding-top: 6px; }
+  .tz-qr img, .tz-qr svg, .tz-qr .qr-code { width: 88px !important; height: 88px !important; }
+  @media (orientation: portrait) {
+    .tz-feature { border-right: 0; padding-right: 0; }
+    .tz-sidebar { border-top: 1px solid currentColor; padding: 4px 0 0; }
+  }
 </style>
-
 <div class="layout">
-  <div class="tz-board">
-    <div class="tz-header">
-      <img class="tz-logo" src="https://techzei.com/wp-content/uploads/2014/05/cropped-TechzeiLogo2x.png" alt="Techzei logo">
-      <div class="tz-header-side">
-        <div class="tz-feed-date">{{ 'now' | date: '%d %b %Y' }}</div>
-      </div>
-    </div>
-
-    {% if tz_lead %}
-    <div class="tz-columns">
-      <div class="tz-feature">
-        <div class="tz-feature-tag">Newest story</div>
-        <h1 class="tz-feature-title">{{ tz_lead.title | escape_once }}</h1>
-        <div class="tz-feature-copy">
-          <div class="tz-feature-copy-label">From the article</div>
-          {% for paragraph in tz_lead.paragraphs limit:2 %}
-          <p>{{ paragraph | escape }}</p>
-          {% endfor %}
-        </div>
-        <div class="tz-feature-bottom">
-          <div class="tz-feature-bottom-label"><span>{{ tz_lead.pubDate | date: '%d %b %Y' }}</span><strong>Scan to read the full article</strong></div>
-          {% if tz_lead.link %}<div class="tz-qr">{{ tz_lead.link | qr_code }}</div>{% endif %}
-        </div>
-      </div>
-
-      <div class="tz-list">
-        <div class="tz-list-heading">Latest stories</div>
-        {% for article in tz_articles offset:1 limit:4 %}
-        <div class="tz-list-item">
-          <div class="tz-list-number">0{{ forloop.index | plus: 1 }}</div>
-          <div class="tz-list-copy">
-            <h2 class="tz-list-title">{{ article.title | escape }}</h2>
-            <div class="tz-list-date">{{ article.pubDate | date: '%d %b' }}</div>
+  <div class="tz-full flex flex--col gap--small">
+    {% if lead %}
+    <div class="tz-columns flex flex--row lg:portrait:flex--col gap--small w--full h--full">
+      <section class="tz-feature flex flex--col flex--left flex--between h--full lg:portrait:h--auto gap--small w--full lg:w--3/5 lg:portrait:w--full">
+        <span class="label label--small label--outline">Newest story</span>
+        <div class="title title--large lg:title--xlarge text--bold" data-clamp="4">{{ lead.title | escape }}</div>
+        <div class="description description--base description--large lg:description--xlarge" data-clamp="3" data-clamp-lg="7">{{ lead.paragraphs | join: ' ' | escape }}</div>
+        <div class="tz-feature-footer w--full flex flex--row flex--between flex--center-y">
+          <div class="flex flex--col gap--small">
+            <span class="label label--small">{{ lead.pubDate | date: '%d %b %Y' }}</span>
+            <span class="label label--small">Scan to read</span>
           </div>
+          {% if lead.link %}<div class="tz-qr">{{ lead.link | qr_code }}</div>{% endif %}
+        </div>
+      </section>
+      <aside class="tz-sidebar flex flex--col flex--left flex--between h--full lg:portrait:h--auto lg:portrait:grow w--full lg:w--2/5 lg:portrait:w--full">
+        <span class="label label--base">Latest stories</span>
+        {% for article in items offset:1 limit:4 %}
+        <div class="tz-row flex flex--col flex--left w--full gap--small">
+          <div class="title title--base lg:title--large text--bold" data-clamp="3">{{ article.title | escape }}</div>
+          <span class="label label--small">{{ article.pubDate | date: '%d %b' }}</span>
         </div>
         {% endfor %}
-      </div>
+      </aside>
     </div>
     {% else %}
-    <div class="tz-empty">New articles appear here after the first feed refresh.</div>
+    <span class="title">Waiting for Techzei articles</span>
     {% endif %}
   </div>
 </div>
-<div class="title_bar"><span class="title">Latest articles</span></div>
+<div class="title_bar"><span class="title">Techzei</span></div>

@@ -4,6 +4,12 @@ A TRMNL private plugin showing the newest Techzei story and four recent headline
 
 ![Dashboard design preview](preview.png)
 
+## Responsive layout update
+
+Addresses trmy's December 30 review. The layouts use TRMNL framework 3.4 typography and responsive classes with line clamps. Horizontal stories stack on X portrait, the full view stacks its sidebar on X portrait, and compact views use more of the available space for headlines and dates. The vertical view shows four stories on OG and five on X. The quadrant shows two stories. Redundant labels were removed.
+
+The Serverless feed, article URLs, lead excerpts, QR and hourly refresh settings remain unchanged. Update the existing plugin by copying the four files in `plugin/` into their corresponding Edit Markup tabs, then save and refresh. Request another trmy review from Publish plugin before submitting. A fresh import can use the rebuilt ZIP.
+
 ## v0.2.1: complete headline lines
 
 The first Serverless build could squeeze headline boxes shorter than their text line height. This patch prevents those boxes and publication dates from shrinking, gives sidebar rows enough space for three complete headline lines, and uses complete-line ellipses for long article excerpts. It retains both excerpt fields, the 96-pixel QR, original links, four layouts and hourly Serverless refresh. The lead title is 23px and sidebar titles are 15px to fit the 800 × 480 screen reliably.

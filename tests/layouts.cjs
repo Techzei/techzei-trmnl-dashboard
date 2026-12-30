@@ -24,7 +24,7 @@ async function renderLayouts(payloadPath, suffix = '') {
   await fs.mkdir(output, {recursive: true});
   for (const [layout, width, height, count] of [
     ['full', 800, 480, 5], ['half_horizontal', 800, 240, 3],
-    ['half_vertical', 400, 480, 3], ['quadrant', 400, 240, 1]
+    ['half_vertical', 400, 480, 5], ['quadrant', 400, 240, 2]
   ]) {
     const template = await fs.readFile(path.join(root, 'plugin', `${layout}.liquid`), 'utf8');
     const html = await engine.parseAndRender(template, data);
