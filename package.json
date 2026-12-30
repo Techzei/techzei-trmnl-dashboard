@@ -1,0 +1,12 @@
+{
+  "name": "techzei-trmnl-dashboard-checks",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build_zip.py",
+    "test": "python3 scripts/build_zip.py && python3 -m unittest discover -s tests -v && node tests/layouts.cjs"
+  },
+  "devDependencies": {
+    "liquidjs": "^10.25.0",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,9 +1,4 @@
-{% assign tz_articles = rss.channel.item %}
-{% if tz_articles == nil or tz_articles == empty %}{% assign tz_articles = channel.item %}{% endif %}
-{% if tz_articles == nil or tz_articles == empty %}{% assign tz_articles = data.rss.channel.item %}{% endif %}
-{% if tz_articles == nil or tz_articles == empty %}{% assign tz_articles = data.channel.item %}{% endif %}
-{% if tz_articles == nil or tz_articles == empty %}{% assign tz_articles = data.item %}{% endif %}
-{% if tz_articles == nil or tz_articles == empty %}{% assign tz_articles = items %}{% endif %}
+{% assign tz_articles = items %}
 {% assign tz_lead = tz_articles | first %}
 
 <style>
@@ -48,35 +43,11 @@
       <div class="tz-feature">
         <div class="tz-feature-tag">Newest story</div>
         <h1 class="tz-feature-title">{{ tz_lead.title | escape_once }}</h1>
-        {% assign tz_html = tz_lead['content:encoded'] %}
-        {% if tz_html == nil or tz_html == empty %}{% assign tz_html = tz_lead.content_encoded %}{% endif %}
-        {% if tz_html == nil or tz_html == empty %}{% assign tz_html = tz_lead.encoded %}{% endif %}
-        {% if tz_html == nil or tz_html == empty %}{% assign tz_html = tz_lead.content %}{% endif %}
-        {% if tz_html['__content__'] %}{% assign tz_html = tz_html['__content__'] %}{% endif %}
-        {% if tz_html['encoded'] %}{% assign tz_html = tz_html['encoded'] %}{% endif %}
-        {% if tz_html contains '</style>' %}{% assign tz_html = tz_html | split: '</style>' | last %}{% endif %}
         <div class="tz-feature-copy">
           <div class="tz-feature-copy-label">From the article</div>
-          {% if tz_html != nil and tz_html != empty %}
-            {% assign tz_paragraphs = tz_html | replace: '</p>', '|||TZ_BREAK|||' | split: '|||TZ_BREAK|||' %}
-            {% assign tz_read_count = 0 %}
-            {% for section in tz_paragraphs limit:6 %}
-              {% assign tz_paragraph = section | strip_html | strip | replace: '₹', 'Rs ' | replace: '&#8377;', 'Rs ' %}
-              {% if tz_paragraph != empty and tz_read_count < 2 %}
-                {% assign tz_limit = 280 %}
-                {% if tz_read_count == 1 %}{% assign tz_limit = 185 %}{% endif %}
-                <p>{{ tz_paragraph | truncate: tz_limit | escape_once }}</p>
-                {% assign tz_read_count = tz_read_count | plus: 1 %}
-              {% endif %}
-            {% endfor %}
-            {% if tz_read_count == 0 %}
-              {% assign tz_summary = tz_lead.description | split: '</p>' | first | strip_html | strip %}
-              <p>{{ tz_summary | escape_once }}</p>
-            {% endif %}
-          {% else %}
-            {% assign tz_summary = tz_lead.description | split: '</p>' | first | strip_html | strip | replace: '₹', 'Rs ' | replace: '&#8377;', 'Rs ' %}
-            <p>{{ tz_summary | escape_once }}</p>
-          {% endif %}
+          {% for paragraph in tz_lead.paragraphs limit:2 %}
+          <p>{{ paragraph | escape }}</p>
+          {% endfor %}
         </div>
         <div class="tz-feature-bottom">
           <div class="tz-feature-bottom-label"><span>{{ tz_lead.pubDate | date: '%d %b %Y' }}</span><strong>Scan to read the full article</strong></div>
