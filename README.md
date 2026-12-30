@@ -4,6 +4,10 @@ A TRMNL private plugin showing the newest Techzei story and four recent headline
 
 ![Dashboard design preview](preview.png)
 
+## Compact QR readability update
+
+Following trmy’s December 30 review, compact QR codes are visible on X only. OG retains the full-view QR and uses the recovered space for headlines. Vertical spacing and headline clamps are adjusted for X. Full and half-horizontal layouts are unchanged.
+
 ## Responsive layout update
 
 Addresses trmy's December 30 review. The layouts use TRMNL framework 3.4 typography and responsive classes with line clamps. Horizontal stories stack on X portrait, the full view stacks its sidebar on X portrait, and compact views use more of the available space for headlines and dates. The vertical view shows four stories on OG and five on X. The quadrant shows two stories. Redundant labels were removed.
