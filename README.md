@@ -2,6 +2,18 @@
 
 A private TRMNL plugin showing the latest five Techzei stories. Full view includes a lead excerpt and QR link. Half-horizontal, half-vertical and quadrant layouts are also included.
 
+## Screenshots
+
+The full layout shown in TRMNL's generated marketplace previews.
+
+### TRMNL OG
+
+![Techzei dashboard on TRMNL OG](screenshots/trmnl-og.png)
+
+### TRMNL X
+
+![Techzei dashboard on TRMNL X](screenshots/trmnl-x.png)
+
 ## Install or update
 
 Download `techzei-trmnl-dashboard.zip` from the GitHub release. Import it as a private plugin, or update the existing **Techzei Latest Articles** plugin to preserve its playlist entry.
