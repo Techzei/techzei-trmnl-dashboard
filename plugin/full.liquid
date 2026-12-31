@@ -4,7 +4,10 @@
     {% if lead %}
     <div class="flex flex--row lg:portrait:flex--col gap--small w--full h--full">
       <section class="flex flex--col flex--left flex--between h--full lg:portrait:h--auto gap--small w--full lg:w--3/5 lg:portrait:w--full">
-        <span class="label label--small label--outline">Newest story</span>
+        <div class="flex flex--row flex--center-y flex--between w--full gap--small">
+          <svg class="w--[104px] h--[20px] shrink-0" viewBox="0 0 238 46" role="img" aria-label="Techzei" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M156 0h30v1h-30zM45 0h30v11h-30zM81 0h30v11h-30zM191 0h30v11h-30zM155 1h31v10h-31zM176 11h10v1h-10zM175 12h11v1h-11zM174 13h12v1h-12zM173 14h13v1h-13zM172 15h14v1h-14zM0 0h11v17h-11zM171 16h15v1h-15zM170 17h15v1h-15zM117 0h11v19h-11zM139 0h11v19h-11zM169 18h15v1h-15zM168 19h15v1h-15zM167 20h15v1h-15zM166 21h15v1h-15zM165 22h15v1h-15zM164 23h15v1h-15zM163 24h15v1h-15zM162 25h15v1h-15zM161 26h15v1h-15zM160 27h15v1h-15zM45 18h30v11h-30zM191 18h30v11h-30zM117 19h33v10h-33zM159 28h15v1h-15zM158 29h15v1h-15zM0 20h28v11h-28zM157 30h15v1h-15zM227 0h11v32h-11zM156 31h15v1h-15zM156 32h14v1h-14zM156 33h13v1h-13zM81 11h11v24h-11zM156 34h12v1h-12zM156 35h30v1h-30zM155 36h31v4h-31zM117 29h11v17h-11zM139 29h11v17h-11zM0 35h39v11h-39zM81 35h30v11h-30zM45 36h30v10h-30zM191 36h30v10h-30zM227 36h11v10h-11zM156 40h30v6h-30z"/></svg>
+          <span class="label label--small label--outline">Newest story</span>
+        </div>
         <div class="title title--large lg:title--xlarge text--bold" data-clamp="4">{{ lead.title | escape }}</div>
         <div class="description description--base description--large lg:description--xlarge" data-clamp="3" data-clamp-lg="10">{{ lead.paragraphs | join: ' ' | escape }}</div>
         <div class="border--h-60 pt--1 w--full flex flex--row flex--between flex--center-y">
