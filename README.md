@@ -34,7 +34,7 @@ Clear the old Serverless code and paste the four corresponding files from `plugi
 
 ## Feed updates
 
-The **Refresh TRMNL feed** GitHub Actions workflow fetches the public Techzei RSS feed every four hours and commits a compact JSON object to `data/latest.json` on the default branch. TRMNL polls that file directly. No network request runs inside TRMNL Serverless. Custom CSS has been replaced with TRMNL framework utilities.
+The **Refresh TRMNL feed** GitHub Actions workflow fetches the public Techzei RSS feed every two hours and commits a compact JSON object to `data/latest.json` on the default branch. TRMNL polls that file directly. No network request runs inside TRMNL Serverless. Custom CSS has been replaced with TRMNL framework utilities.
 
 GitHub Actions must be enabled and allowed to write repository contents. Scheduled runs can be delayed by GitHub. If a fetch fails, the previous JSON remains in place. Check the workflow run history if headlines stop updating. The workflow can also be run manually.
 
