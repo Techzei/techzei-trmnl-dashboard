@@ -4,15 +4,23 @@ A private TRMNL plugin showing the latest five Techzei stories. Full view includ
 
 ## Screenshots
 
-The full layout shown in TRMNL's generated marketplace previews.
+TRMNL X previews rendered from the current Liquid templates and the Techzei feed.
 
-### TRMNL OG
+### Full
 
-![Techzei dashboard on TRMNL OG](screenshots/trmnl-og.png)
+![Techzei Full layout on TRMNL X](screenshots/trmnl-x-full.png)
 
-### TRMNL X
+### Half Horizontal
 
-![Techzei dashboard on TRMNL X](screenshots/trmnl-x.png)
+![Techzei Half Horizontal layout on TRMNL X](screenshots/trmnl-x-half_horizontal.png)
+
+### Half Vertical
+
+![Techzei Half Vertical layout on TRMNL X](screenshots/trmnl-x-half_vertical.png)
+
+### Quadrant
+
+![Techzei Quadrant layout on TRMNL X](screenshots/trmnl-x-quadrant.png)
 
 ## Install or update
 
