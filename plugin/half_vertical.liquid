@@ -7,7 +7,6 @@
           <div class="title title--base lg:title--large text--bold" data-clamp="3">{{ article.title | escape }}</div>
           <span class="label label--small shrink-0">{{ article.pubDate | date: '%d %b' }}</span>
         </div>
-        {% if article.link %}<div class="w--[48px] h--[48px] shrink-0 hidden lg:block">{{ article.link | qr_code }}</div>{% endif %}
       </div>
     </div>
     {% endfor %}
