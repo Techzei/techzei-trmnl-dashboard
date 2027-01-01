@@ -1,33 +1,33 @@
 {
   "items": [
     {
-      "title": "Google Plans Post-Quantum Encryption for Android 12 and Later",
-      "link": "https://techzei.com/android-post-quantum-encryption/",
-      "pubDate": "Thu, 31 Dec 2026 14:17:00 +0000",
+      "title": "Google Home’s Ask Home Adds Web Answers and Calendar Access in the US",
+      "link": "https://techzei.com/google-home-ask-home-web-calendar/",
+      "pubDate": "Fri, 01 Jan 2027 07:41:00 +0000",
       "paragraphs": [
-        "Google plans to bring post-quantum encryption to network connections on supported phones running Android 12 or later in January 2027. The update will arrive through Google Play system updates. You won’t need to change a setting to enable it.",
-        "Android also plans to stop trusting public certificate authority roots and intermediates that use ECDSA P-256 shortly after Chrome’s 15 March transition. Google has yet to give a dat..."
+        "Google is adding web answers, calendar access, notes and lists to Ask Home. The features are rolling out in English in the US to homes upgraded to Gemini for Home. Google Home Premium is required for conversational automation creation.",
+        "Google’s December release notes also list fixes for Nest cameras, Matter setup and Nest Wifi. Google has not announced an India rollout date for the new Ask Home features."
       ]
     },
     {
-      "title": "How to Run an LLM on Your Android Phone",
-      "link": "https://techzei.com/run-llm-on-android-phone/",
-      "pubDate": "Thu, 31 Dec 2026 14:07:21 +0000"
+      "title": "Picture-in-Picture Not Working on Android? Try These Fixes",
+      "link": "https://techzei.com/picture-in-picture-not-working-android/",
+      "pubDate": "Fri, 01 Jan 2027 05:41:00 +0000"
     },
     {
-      "title": "Google Adds Cryptanalysis Safeguards to Gemini Carbon and Neon",
-      "link": "https://techzei.com/gemini-cryptanalysis-safeguards-carbon-neon/",
-      "pubDate": "Thu, 31 Dec 2026 11:55:00 +0000"
+      "title": "Facebook’s New Login Page Adds a QR Code on Desktop",
+      "link": "https://techzei.com/facebook-new-login-page-2026/",
+      "pubDate": "Fri, 01 Jan 2027 04:00:00 +0000"
     },
     {
-      "title": "Time Machine Backup to NAS: How to Set Up Synology and Samba",
-      "link": "https://techzei.com/time-machine-backup-to-nas/",
-      "pubDate": "Thu, 31 Dec 2026 07:41:00 +0000"
+      "title": "Google Is Removing Pixel Camera Coach on January 31",
+      "link": "https://techzei.com/pixel-camera-coach-removal/",
+      "pubDate": "Fri, 01 Jan 2027 02:52:47 +0000"
     },
     {
-      "title": "India Consults on New Online Safety Rules for Apps and Social Media",
-      "link": "https://techzei.com/meity-online-safety-consultation-paper/",
-      "pubDate": "Thu, 31 Dec 2026 04:00:00 +0000"
+      "title": "Google Plans Post-Quantum Encryption for Android 12 and Later",
+      "link": "https://techzei.com/android-post-quantum-encryption/",
+      "pubDate": "Thu, 31 Dec 2026 14:17:00 +0000"
     }
   ]
 }
