@@ -22,9 +22,9 @@
       <aside class="flex flex--col flex--left flex--between h--full lg:portrait:h--auto lg:portrait:grow w--full lg:w--2/5 lg:portrait:w--full">
         <span class="label label--base">Latest stories</span>
         {% for article in items offset:1 limit:4 %}
-        <div class="border--h-60 py--1 flex flex--col flex--left w--full gap--small">
+        <div class="border--h-60 pt--1 pb--2 flex flex--col flex--left w--full gap--small">
           <div class="title title--base lg:title--large text--bold" data-clamp="3">{{ article.title | escape }}</div>
-          <span class="label label--small">{{ article.pubDate | date: '%d %b' }}</span>
+          <span class="label label--small pt--1 shrink-0">{{ article.pubDate | date: '%d %b' }}</span>
         </div>
         {% endfor %}
       </aside>
