@@ -1,13 +1,23 @@
 {
   "items": [
     {
+      "title": "What Is MCP? How AI Apps Connect to Tools and Where the Risks Are",
+      "link": "https://techzei.com/mcp-explained/",
+      "pubDate": "Sat, 02 Jan 2027 04:00:00 +0000",
+      "paragraphs": [
+        "Model Context Protocol, or MCP, gives AI apps a common way to connect to tools and data. A server might expose a local folder or a database query, for example. The permissions you give that server determine what the app can read or change.",
+        "MCP reduces the need to build a separate integration for every AI app. Compatibility still depends on the client, server and transport, so check the setup instructions for the app yo..."
+      ]
+    },
+    {
+      "title": "Grok Bots vs ChatGPT Dots: How They Handle Ongoing Work",
+      "link": "https://techzei.com/grok-bots-vs-chatgpt-dots/",
+      "pubDate": "Sat, 02 Jan 2027 03:20:21 +0000"
+    },
+    {
       "title": "Google Home’s Ask Home Adds Web Answers and Calendar Access in the US",
       "link": "https://techzei.com/google-home-ask-home-web-calendar/",
-      "pubDate": "Fri, 01 Jan 2027 07:41:00 +0000",
-      "paragraphs": [
-        "Google is adding web answers, calendar access, notes and lists to Ask Home. The features are rolling out in English in the US to homes upgraded to Gemini for Home. Google Home Premium is required for conversational automation creation.",
-        "Google’s December release notes also list fixes for Nest cameras, Matter setup and Nest Wifi. Google has not announced an India rollout date for the new Ask Home features."
-      ]
+      "pubDate": "Fri, 01 Jan 2027 07:41:00 +0000"
     },
     {
       "title": "Picture-in-Picture Not Working on Android? Try These Fixes",
@@ -18,16 +28,6 @@
       "title": "Facebook’s New Login Page Adds a QR Code on Desktop",
       "link": "https://techzei.com/facebook-new-login-page-2026/",
       "pubDate": "Fri, 01 Jan 2027 04:00:00 +0000"
-    },
-    {
-      "title": "Google Is Removing Pixel Camera Coach on January 31",
-      "link": "https://techzei.com/pixel-camera-coach-removal/",
-      "pubDate": "Fri, 01 Jan 2027 02:52:47 +0000"
-    },
-    {
-      "title": "Google Plans Post-Quantum Encryption for Android 12 and Later",
-      "link": "https://techzei.com/android-post-quantum-encryption/",
-      "pubDate": "Thu, 31 Dec 2026 14:17:00 +0000"
     }
   ]
 }
